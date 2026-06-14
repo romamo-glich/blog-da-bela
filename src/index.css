@@ -1,0 +1,427 @@
+/* --- 1. FONTES GLOBAIS --- */
+@import url('https://googleapis.com');
+
+/* --- 2. CONFIGURAÇÃO GERAL E FUNDO --- */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Poppins', sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* Centraliza tudo na horizontal */
+  
+  /* Mistura Mágica Degradê + Imagem de Fundo */
+  background-image: linear-gradient(135deg, rgba(255, 102, 178, 0.7), rgba(204, 153, 255, 0.7), rgba(102, 178, 255, 0.7)), url('/images/bela-background.jpg');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  background-blend-mode: overlay;
+}
+
+/* --- 3. MAIN CONTENT (CONTENTOR DAS PÁGINAS) --- */
+.main-content {
+  width: 100%;
+  max-width: 800px;
+  box-sizing: border-box;
+  padding: 0 15px;
+}
+
+/* --- 4. HEADER / NAVBAR (ARREDONDADO, ALINHADO E NEON) --- */
+.blog-header-container {
+  padding: 25px 15px;
+  text-align: center;
+  width: 100%;
+  max-width: 800px;           /* Mesma largura das páginas */
+  margin: 20px auto 10px auto; /* Centraliza  */
+  box-sizing: border-box;
+  background-color: #ffffff;
+  
+  /* Cantos arredondados iguais aos outros contentores */
+  border-radius: 20px;        
+  border: 4px solid #ff007f;   /* Borda rosa choque */
+  
+  /* Brilho Neon intenso à volta do Header */
+  box-shadow: 0px 0px 25px #ff007f, inset 0px 0px 10px rgba(255, 0, 127, 0.3); 
+}
+
+.blog-header-hero h2 {
+  font-family: 'Caveat', cursive;
+  font-size: 2.5rem;
+  color: #ff007f; 
+  margin: 0;
+  text-shadow: 0 0 10px #ff007f, 0 0 20px #ff007f; /* Texto a brilhar */
+}
+
+.blog-header-hero p {
+  font-family: 'Caveat', cursive;
+  font-size: 1.5rem;
+  color: #b026ff; /* Roxo elétrico */
+  margin: 5px 0 0 0;
+  font-weight: bold;
+  text-shadow: 0 0 8px #b026ff;
+}
+
+/* --- 5. MENU DE NAVEGAÇÃO E BOTÕES EM DEGRADÊ NEON (STICKY) --- */
+.blog-nav {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 20px;
+  padding: 12px;
+  
+  /* --- EFEITO FIXO (STICKY) --- */
+  position: -webkit-sticky;   /* Suporte para Safari */
+  position: sticky;           /* Prende o menu no topo */
+  top: 10px;                  /* Pequena folga do topo ao flutuar */
+  z-index: 1000;              /* Fica por cima de fotos e vídeos */
+  
+  /* --- ESTILO CÁPSULA DE VIDRO FOSCO --- */
+  background: rgba(255, 255, 255, 0.85); 
+  backdrop-filter: blur(10px);           
+  -webkit-backdrop-filter: blur(10px);   
+  border-radius: 30px;                   
+  border: 2px solid rgba(255, 0, 127, 0.2); 
+  box-shadow: 0px 8px 20px rgba(0, 0, 0, 0.1); 
+}
+
+.blog-link {
+  color: white;
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: bold;
+  padding: 10px 18px;
+  border-radius: 20px; /* Formato cápsula fofa */
+  display: inline-flex;
+  align-items: center;
+  gap: 5px; /* Espaço entre o emoji e o texto */
+  
+  /* Degradê brilhante: Rosa Choque, Violeta e Azul Elétrico */
+  background: linear-gradient(135deg, #ff007f, #b026ff, #00e5ff);
+  background-size: 200% auto;
+  box-shadow: 0px 4px 10px rgba(176, 38, 255, 0.3); 
+  transition: all 0.3s ease;
+}
+
+/* Quando passas com o cursor em cima dos botões do menu */
+.blog-link:hover {
+  background-position: right center; /* Move o degradê suavemente */
+  transform: scale(1.1);             /* O botão cresce um bocadinho */
+  box-shadow: 0px 0px 18px #b026ff, 0px 0px 8px #00e5ff; /* Acende o neon */
+}
+
+/* --- 6. CARD CONTENTOR PRINCIPAL DAS PÁGINAS --- */
+.blog-container {
+  padding: 25px;
+  color: #333333;
+  width: 100%;
+  max-width: 800px;
+  margin: 10px auto 20px auto;
+  box-sizing: border-box;
+  background-color: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+/* --- 7. SECÇÕES INTERNES E TEXTOS --- */
+.blog-card {
+  margin: 20px 0;
+  padding: 20px;
+  border-radius: 15px;
+  box-sizing: border-box;
+  background-color: #fdfdfd;
+  box-shadow: 0px 4px 10px rgba(0,0,0,0.05);
+}
+
+.text-center { text-align: center; }
+
+.blog-title {
+  font-family: 'Caveat', cursive;
+  color: #ff007f;
+  font-size: 2.3rem;
+  text-align: center;
+  margin: 10px 0;
+}
+
+.blog-intro {
+  font-size: 0.95rem;
+  color: #555555;
+  line-height: 1.6;
+}
+
+.blog-text {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: #444444;
+}
+
+.blog-divider {
+  border: 0;
+  height: 2px;
+  background: linear-gradient(to right, transparent, #ff4081, transparent);
+  margin: 20px 0;
+}
+
+/* --- 8. IMAGENS PADRÃO (COM AMPLIAÇÃO HOVER E BRILHO) --- */
+.blog-image {
+  border-radius: 15px;
+  display: block;
+  margin: 15px auto;
+  width: 100%;
+  max-width: 280px;
+  height: auto;
+  object-fit: cover;
+  box-shadow: 0px 6px 12px rgba(0, 0, 0, 0.15);
+  transition: transform 0.3s ease, box-shadow 0.3s ease; 
+}
+
+.blog-image:hover {
+  transform: scale(1.2); /* Amplia na própria página ao passar o cursor */
+}
+
+/* --- 9. FOTO EXCLUSIVA DA HOME (COM MOLDURA GLITTER IGUAL AO VÍDEO) --- */
+.blog-image-home, .imagen-portada {
+  border-radius: 20px; /* Cantos arredondados iguais ao vídeo */
+  display: block;
+  margin: 20px auto;
+  width: 100%;
+  max-width: 600px;          /* Mais larga */
+  height: 250px;             /* Formato de banner */
+  object-fit: cover;         
+  padding: 10px;             /* Espaço para ver o glitter atrás */
+  box-sizing: border-box;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+  /* Mesma moldura de Glitter do Vídeo */
+  background-image: linear-gradient(
+    45deg,
+    #ff007f 10%,   
+    #ffffff 25%,   
+    #b026ff 40%,   
+    #00e5ff 55%,   
+    #ffffff 70%,   
+    #ff007f 90%
+  );
+  background-size: 300% 300%;
+  animation: brillarGlitter 2s linear infinite;
+  box-shadow: 0px 0px 20px rgba(255, 0, 127, 0.5);
+}
+
+.blog-image-home:hover, .imagen-portada:hover {
+  transform: scale(1.03);
+  box-shadow: 0px 0px 30px #ff007f; /* Super brilho neon no hover */
+}
+
+/* --- 10. CORES PASTEL PARA AS SECÇÕES REUTILIZÁVEIS --- */
+.bg-violeta { background-color: #fce4ec; }
+.bg-azul    { background-color: #e3f2fd; }
+.bg-laranja { background-color: #fff3e0; }
+.bg-verde   { background-color: #e8f5e9; }
+
+/* Molduras brilhantes automáticas para as fotos normais */
+.blog-card:nth-of-type(odd) .blog-image { border: 4px solid #00e5ff; }
+.blog-card:nth-of-type(odd) .blog-image:hover { box-shadow: 0px 0px 20px #00e5ff; }
+
+.blog-card:nth-of-type(even) .blog-image { border: 4px solid #ccff00; }
+.blog-card:nth-of-type(even) .blog-image:hover { box-shadow: 0px 0px 20px #ccff00; }
+
+/* --- 11. GRELHA DE CONTEÚDOS (2 COLUNAS) --- */
+.blog-grid-2col {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+  margin-top: 15px;
+}
+
+.blog-card-flex {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.blog-tag {
+  font-size: 0.75rem;
+  color: white;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-weight: bold;
+  display: inline-block;
+  margin-bottom: 10px;
+  background: #ff9800;
+}
+
+/* --- 12. FORMULÁRIOS (PÁGINA TU MUNDO) --- */
+.blog-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.blog-input, .blog-textarea {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  border: 2px solid #e0e0e0;
+  font-size: 0.9rem;
+  font-family: inherit;
+  box-sizing: border-box;
+  transition: border-color 0.2s;
+}
+
+.blog-input:focus, .blog-textarea:focus {
+  border-color: #ff007f;
+  outline: none;
+}
+
+.blog-textarea {
+  resize: vertical;
+  min-height: 90px;
+}
+
+/* --- 13. BOTÕES DO FORMULÁRIO --- */
+.blog-btn-primary {
+  background: #ff007f;
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: bold;
+  width: 100%;
+  cursor: pointer;
+  transition: background 0.2s, box-shadow 0.2s;
+}
+
+.blog-btn-primary:hover {
+  background: #e91e63;
+  box-shadow: 0px 0px 15px rgba(255, 0, 127, 0.4);
+}
+
+/* --- 14. TABLÃO DE NOTAS (COMENTÁRIOS) --- */
+.blog-grid-notas {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 15px;
+}
+
+.blog-nota-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px;
+  background: #ffffff;
+  border-left: 5px solid #ff007f;
+  border-radius: 8px;
+  gap: 15px;
+  box-shadow: 0px 2px 6px rgba(0,0,0,0.05);
+}
+
+.blog-nota-conteudo {
+  font-size: 0.9rem;
+  color: #333333;
+  line-height: 1.4;
+}
+
+.blog-btn-delete {
+  background: #ff5252;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: bold;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.2s;
+}
+
+.blog-btn-delete:hover { 
+  background: #d32f2f; 
+}
+
+/* --- 15. CONTENTOR E ESTILO DO VÍDEO (MOLDURA GLITTER) --- */
+.video-container-wrapper {
+  display: flex;
+  justify-content: center; 
+  align-items: center;
+  margin: 25px auto;
+  padding: 10px;
+  max-width: 420px; /* Moldura maior que o vídeo */
+  border-radius: 20px;
+  box-sizing: border-box;
+  
+  /* Mesma moldura de Glitter da Imagem */
+  background-image: linear-gradient(
+    45deg,
+    #ff007f 10%,   
+    #ffffff 25%,   
+    #b026ff 40%,   
+    #00e5ff 55%,   
+    #ffffff 70%,   
+    #ff007f 90%
+  );
+  background-size: 300% 300%;
+  animation: brillarGlitter 2s linear infinite;
+  box-shadow: 0px 0px 20px rgba(255, 0, 127, 0.5);
+}
+
+.video-container-wrapper video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 15px;
+  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+/* --- 16. FOOTER --- */
+.blog-footer {
+  font-family: 'Caveat', cursive;
+  font-size: 1.5rem;
+  text-align: center;
+  margin-top: 30px;
+  font-weight: bold;
+  color: #ff007f;
+}
+
+/* --- 17. EFEITO GLITTER MÁGICO GENERÁLICO --- */
+.efecto-glitter {
+  background-image: linear-gradient(
+    45deg,
+    #ff007f 10%,
+    #ffffff 25%,
+    #b026ff 40%,
+    #00e5ff 55%,
+    #ffffff 70%,
+    #ff007f 90%
+  );
+  background-size: 300% 300%;
+  animation: brillarGlitter 2s linear infinite;
+}
+
+/* Animação partilhada para mover os fundos com padrão Glitter */
+@keyframes brillarGlitter {
+0% { background-position: 0% 50%;
+ }
+ 50% { background-position: 100% 50%; }
+ 100% { background-position: 0% 50%; }
+}/* --- 18. RESPONSIVIDADE PARA TELEMÓVEIS (MEDIA QUERIES) --- */@media (max-width: 768px) 
+{
+  .blog-header-hero h2 {font-size: 1.8rem;}
+  .blog-header-hero p {font-size: 1.1rem;}
+  .blog-nav {gap: 6px;padding: 8px;top: 5px; /* Mais perto do topo em ecrãs pequenos */}
+  .blog-link {font-size: 0.75rem;padding: 6px 12px;}
+  .blog-container {padding: 15px;border-radius: 15px;}
+  .blog-title {font-size: 1.8rem;}/* Imagem de portada com glitter adapta-se proporcionalmente /.blog-image-home, .imagen-portada {height: 180px;max-width: 100%;padding: 6px; / Moldura ligeiramente mais fina em telemóveis */
+}
+.blog-image {max-width: 100%;
+}
+.blog-image:hover {transform: scale(1.05);
+}
+.video-container-wrapper {max-width: 95%;margin: 15px auto;padding: 6px;
+}
+.blog-nota-item {flex-direction: column;align-items: flex-start;gap: 10px;}
+.blog-btn-delete {width: 100%;text-align: center;}
+  
